@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InsightBoard Lite — Signal Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="hero__stripe"></div>
+        <div class="hero__content">
+          <p class="eyebrow">InsightBoard Lite / Pro Visuals</p>
+          <h1>Power up your raw data.</h1>
+          <p class="subtitle">
+            A PowerBI-inspired surface that transforms CSV or Excel files into
+            live previews, deep profiling, and a full suite of charts—without
+            touching a backend.
+          </p>
+        </div>
+        <div class="hero__cta">
+          <label class="file-upload" for="file-input">
+            <input id="file-input" type="file" accept=".csv,.xlsx" />
+            <div class="file-upload__label">
+              <span class="icon">⬆︎</span>
+              <div>
+                <p class="text">Drop CSV/XLSX here</p>
+                <p class="secondary">or browse your device securely</p>
+              </div>
+            </div>
+          </label>
+          <p class="help-text">
+            Nothing ever leaves your browser. XLSX + CSV supported.
+          </p>
+        </div>
+      </header>
+
+      <section class="signal-strip">
+        <article>
+          <p class="label">Total Rows</p>
+          <p class="value" id="rows-count">—</p>
+        </article>
+        <article>
+          <p class="label">Total Columns</p>
+          <p class="value" id="columns-count">—</p>
+        </article>
+        <article>
+          <p class="label">Empty Cells</p>
+          <p class="value" id="empty-count">—</p>
+        </article>
+        <article>
+          <p class="label">Numeric Story</p>
+          <p class="value value--sm" id="numeric-summary">Awaiting data.</p>
+        </article>
+        <article>
+          <p class="label">Categorical Story</p>
+          <p class="value value--sm" id="categorical-summary">Awaiting data.</p>
+        </article>
+      </section>
+
+      <nav class="page-tabs">
+        <button class="tab-button active" data-target="page-one">Data Surface</button>
+        <button class="tab-button" data-target="page-two">Visual Intelligence</button>
+        <button class="tab-button" data-target="page-four">Performance Gallery</button>
+        <button class="tab-button" data-target="page-three">Intelligent Analytics Hub</button>
+      </nav>
+
+      <main id="page-one" class="page-section active">
+        <section class="panel panel--glass">
+          <div class="panel__header">
+            <div>
+              <h2>Data Surface</h2>
+              <p>Your table preview renders instantly for validation.</p>
+            </div>
+            <p id="preview-meta">No data loaded.</p>
+          </div>
+          <div class="filters-panel" data-filter-panel="surface">
+            <p class="filters-help">Upload data to auto-generate dropdown slicers.</p>
+          </div>
+          <div class="kpi-row">
+            <article class="kpi-card">
+              <p class="label">Total Sales</p>
+              <p class="value" id="kpi-total-sales">—</p>
+            </article>
+            <article class="kpi-card">
+              <p class="label">Avg Profit</p>
+              <p class="value" id="kpi-avg-profit">—</p>
+            </article>
+            <article class="kpi-card">
+              <p class="label">Top Region</p>
+              <p class="value" id="kpi-top-region">—</p>
+            </article>
+          </div>
+          <div class="table-wrapper">
+            <table>
+              <thead id="table-head"></thead>
+              <tbody id="table-body"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <main id="page-two" class="page-section">
+        <section class="panel panel--charts">
+          <div class="panel__header">
+            <div>
+              <h2>Visual Intelligence</h2>
+              <p>Full-page visuals with slicers to interrogate every slice.</p>
+            </div>
+            <p class="chart-hint">Upload data to power every chart.</p>
+          </div>
+
+          <div class="page-layout page-layout--viz">
+            <aside class="page-slicers">
+              <div class="filters-panel" data-filter-panel="visuals">
+                <p class="filters-help">Upload data to auto-generate dropdown slicers.</p>
+              </div>
+            </aside>
+
+            <div class="page-visuals viz-grid viz-grid--full">
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Bar Chart</p>
+                  <h3>Category Performance</h3>
+                </div>
+                <canvas id="chart-bar"></canvas>
+                <p class="chart-note" id="note-bar">Awaiting data.</p>
+              </article>
+
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Pie Chart</p>
+                  <h3>Composition</h3>
+                </div>
+                <canvas id="chart-pie"></canvas>
+                <p class="chart-note" id="note-pie">Awaiting data.</p>
+              </article>
+
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Scatter</p>
+                  <h3>Correlation Pulse</h3>
+                </div>
+                <canvas id="chart-scatter"></canvas>
+                <p class="chart-note" id="note-scatter">Awaiting data.</p>
+              </article>
+
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Ribbon Chart</p>
+                  <h3>Ranking Flow</h3>
+                </div>
+                <canvas id="chart-ribbon"></canvas>
+                <p class="chart-note" id="note-ribbon">Awaiting data.</p>
+              </article>
+
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Histogram</p>
+                  <h3>Distribution Insight</h3>
+                </div>
+                <canvas id="chart-histogram"></canvas>
+                <p class="chart-note" id="note-histogram">Awaiting data.</p>
+              </article>
+
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Waterfall</p>
+                  <h3>Impact Bridge</h3>
+                </div>
+                <canvas id="chart-waterfall"></canvas>
+                <p class="chart-note" id="note-waterfall">Awaiting data.</p>
+              </article>
+
+              <article class="chart-card">
+                <div class="chart-card__head">
+                  <p class="chart-type">Gauge</p>
+                  <h3>Target Progress</h3>
+                </div>
+                <canvas id="chart-gauge"></canvas>
+                <p class="chart-note" id="note-gauge">Awaiting data.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main id="page-four" class="page-section gallery-page">
+        <section class="panel panel--charts">
+          <div class="panel__header">
+            <div>
+              <h2>Performance Gallery</h2>
+              <p>Executive-ready KPIs plus comparison visuals.</p>
+            </div>
+            <p class="chart-hint">All visuals inherit the same dropdown slicers.</p>
+          </div>
+
+          <div class="page-layout page-layout--gallery">
+            <aside class="page-slicers">
+              <div class="filters-panel" data-filter-panel="gallery">
+                <p class="filters-help">Upload data to auto-generate dropdown slicers.</p>
+              </div>
+            </aside>
+
+            <div class="gallery-main">
+              <div class="kpi-row gallery-kpis">
+                <article class="kpi-card">
+                  <p class="label">Total Sales</p>
+                  <p class="value" id="gallery-kpi-total">—</p>
+                </article>
+                <article class="kpi-card">
+                  <p class="label">Avg Profit</p>
+                  <p class="value" id="gallery-kpi-profit">—</p>
+                </article>
+                <article class="kpi-card">
+                  <p class="label">Orders</p>
+                  <p class="value" id="gallery-kpi-orders">—</p>
+                </article>
+              </div>
+
+              <div class="gallery-grid">
+                <article class="chart-card">
+                  <div class="chart-card__head">
+                    <p class="chart-type">Line Chart</p>
+                    <h3>Trend Story</h3>
+                  </div>
+                  <canvas id="chart-line"></canvas>
+                  <p class="chart-note" id="note-line">Awaiting data.</p>
+                </article>
+
+                <article class="chart-card">
+                  <div class="chart-card__head">
+                    <p class="chart-type">Donut Chart</p>
+                    <h3>Performance Mix</h3>
+                  </div>
+                  <canvas id="gallery-donut"></canvas>
+                  <p class="chart-note" id="note-gallery-donut">Awaiting data.</p>
+                </article>
+
+                <article class="chart-card">
+                  <div class="chart-card__head">
+                    <p class="chart-type">Clustered Columns</p>
+                    <h3>Segment Comparison</h3>
+                  </div>
+                  <canvas id="chart-clustered"></canvas>
+                  <p class="chart-note" id="note-clustered">Awaiting data.</p>
+                </article>
+
+                <article class="chart-card">
+                  <div class="chart-card__head">
+                    <p class="chart-type">Stacked Bar</p>
+                    <h3>Mix Breakdown</h3>
+                  </div>
+                  <canvas id="chart-stacked"></canvas>
+                  <p class="chart-note" id="note-stacked">Awaiting data.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <main id="page-three" class="page-section hub-page">
+        <section class="hub-title">
+          <h2>Intelligent Analytics Hub</h2>
+          <p>AI explanations, advanced analytics, and executive-ready storytelling.</p>
+        </section>
+        <div class="hub-grid">
+          <section class="hub-panel ai-panel">
+            <div class="panel__header">
+              <div>
+                <h3>AI Insight Assistant</h3>
+                <p>Ask about trends, anomalies, and KPIs.</p>
+              </div>
+            </div>
+            <div class="chat-window" id="chat-window">
+              <div class="chat-message system">
+                Upload data, then ask things like “Explain salary increase in 2023”.
+              </div>
+            </div>
+            <form class="chat-input" id="chat-form">
+              <input
+                id="chat-input"
+                type="text"
+                placeholder="Ask me anything about the filtered data..."
+              />
+              <button type="submit">Generate</button>
+            </form>
+          </section>
+
+          <section class="hub-panel analytics-center">
+            <article class="analysis-card">
+              <div class="analysis-header">
+                <p class="chart-type">Forecast</p>
+                <h3>Salary Trend Projection</h3>
+              </div>
+              <canvas id="hub-forecast"></canvas>
+              <p class="chart-note" id="hub-forecast-note">Awaiting data.</p>
+            </article>
+
+            <article class="analysis-card">
+              <div class="analysis-header">
+                <p class="chart-type">What-If</p>
+                <h3>Adjusted Salary Impact</h3>
+                <div class="what-if-control">
+                  <label for="what-if-slider">Adjustment</label>
+                  <input type="range" id="what-if-slider" min="0" max="50" value="0" />
+                  <span id="what-if-label">+0%</span>
+                </div>
+              </div>
+              <canvas id="hub-whatif"></canvas>
+              <p class="chart-note" id="hub-whatif-note">Awaiting data.</p>
+            </article>
+
+            <article class="analysis-card heatmap-card">
+              <div class="analysis-header">
+                <p class="chart-type">Heatmap</p>
+                <h3>Correlation Matrix</h3>
+              </div>
+              <div class="heatmap-grid" id="heatmap-grid"></div>
+              <p class="chart-note" id="heatmap-note">Awaiting data.</p>
+            </article>
+
+            <article class="analysis-card">
+              <div class="analysis-header">
+                <p class="chart-type">Clustering</p>
+                <h3>Salary Segments</h3>
+              </div>
+              <canvas id="hub-cluster"></canvas>
+              <p class="chart-note" id="hub-cluster-note">Awaiting data.</p>
+            </article>
+          </section>
+
+          <section class="hub-panel summary-panel">
+            <div class="panel__header">
+              <div>
+                <h3>Executive Insights Summary</h3>
+                <p>Snapshot for board-ready decks.</p>
+              </div>
+            </div>
+            <div class="summary-block">
+              <h4>Key Insights</h4>
+              <ul id="summary-insights">
+                <li>Upload data to generate insights.</li>
+              </ul>
+            </div>
+            <div class="summary-block">
+              <h4>Business Recommendations</h4>
+              <ul id="summary-recommendations">
+                <li>Awaiting dataset.</li>
+              </ul>
+            </div>
+            <div class="summary-block">
+              <h4>Opportunity & Risk</h4>
+              <ul id="summary-risks">
+                <li>Awaiting dataset.</li>
+              </ul>
+            </div>
+            <div class="summary-block">
+              <h4>Presentation-Ready Summary</h4>
+              <p id="summary-narrative">
+                Upload data to generate a concise executive narrative.
+              </p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <p>
+          © <span id="year"></span> InsightBoard Lite · Built for analysts who
+          love browser-first workflows.
+        </p>
+      </footer>
+    </div>
+
+    <script src="libs/papaparse.min.js"></script>
+    <script src="libs/xlsx.full.min.js"></script>
+    <script src="libs/chart.umd.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
+
